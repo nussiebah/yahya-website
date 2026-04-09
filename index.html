@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يحيى غانم — مدرب لياقة شخصي | عمّان، الأردن</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#D4A017;
+  --gold-bright:#F5C842;
+  --black:#080808;
+  --black2:#0f0f0f;
+  --black3:#181818;
+  --white:#F4F0E8;
+  --gray:#6B6560;
+  --wa:#25D366;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Cairo',sans-serif;overflow-x:hidden;direction:rtl;}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.left{transform:translateX(-40px);}
+.reveal.right{transform:translateX(40px);}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-d1{transition-delay:0.1s;}
+.reveal-d2{transition-delay:0.2s;}
+.reveal-d3{transition-delay:0.3s;}
+.reveal-d4{transition-delay:0.4s;}
+.reveal-d5{transition-delay:0.5s;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 5%;border-bottom:1px solid rgba(212,160,23,0.15);background:rgba(8,8,8,0.93);backdrop-filter:blur(10px);transition:padding 0.3s;}
+nav.scrolled{padding:0.7rem 5%;}
+.logo{font-size:1.4rem;font-weight:900;color:var(--white);}
+.logo span{color:var(--gold);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{text-decoration:none;color:rgba(244,240,232,0.7);font-size:0.82rem;font-weight:600;transition:color 0.25s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-btn{padding:0.5rem 1.4rem;background:var(--gold);color:var(--black);font-size:0.78rem;font-weight:700;text-decoration:none;transition:background 0.25s;}
+.nav-btn:hover{background:var(--gold-bright);}
+
+/* ── WHATSAPP FLOATING ── */
+.wa-float{position:fixed;bottom:2rem;left:2rem;z-index:300;display:flex;align-items:center;gap:0.7rem;background:var(--wa);color:#fff;padding:0.8rem 1.4rem;border-radius:50px;font-size:0.85rem;font-weight:700;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.4);animation:waPulse 2.5s ease-in-out infinite;}
+.wa-float svg{width:22px;height:22px;fill:#fff;flex-shrink:0;}
+@keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4);}50%{box-shadow:0 4px 35px rgba(37,211,102,0.7);}}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;align-items:center;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&auto=format&fit=crop&q=80') center/cover no-repeat;opacity:0.1;}
+.hero-bg-grad{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%,rgba(212,160,23,0.06) 0%,transparent 70%);}
+
+/* animated lines */
+.hero-lines{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.hero-lines span{position:absolute;display:block;width:1px;background:rgba(212,160,23,0.08);animation:lineDown 4s linear infinite;}
+.hero-lines span:nth-child(1){left:20%;height:100%;animation-delay:0s;}
+.hero-lines span:nth-child(2){left:40%;height:100%;animation-delay:1.3s;}
+.hero-lines span:nth-child(3){left:60%;height:100%;animation-delay:0.7s;}
+.hero-lines span:nth-child(4){left:80%;height:100%;animation-delay:2s;}
+@keyframes lineDown{0%{transform:translateY(-100%);}100%{transform:translateY(100vh);}}
+
+.hero-content{position:relative;z-index:2;padding:9rem 4% 5rem 8%;animation:heroFadeIn 1s ease both;}
+@keyframes heroFadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+.hero-tag{font-size:0.78rem;font-weight:700;color:var(--gold);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.8rem;animation:heroFadeIn 0.8s 0.1s ease both;}
+.hero-tag::after{content:'';display:inline-block;width:32px;height:2px;background:var(--gold);}
+.hero-title{font-size:clamp(3rem,7vw,7rem);line-height:1.05;font-weight:900;color:var(--white);margin-bottom:0.5rem;animation:heroFadeIn 0.8s 0.2s ease both;}
+.hero-title span{color:var(--gold);display:block;}
+.hero-subtitle{font-size:clamp(1rem,2vw,1.5rem);font-weight:300;color:rgba(244,240,232,0.5);margin-bottom:1.5rem;letter-spacing:0.05em;animation:heroFadeIn 0.8s 0.3s ease both;}
+.hero-desc{font-size:0.92rem;font-weight:300;color:rgba(244,240,232,0.6);line-height:2.1;max-width:430px;margin-bottom:2.5rem;animation:heroFadeIn 0.8s 0.4s ease both;}
+.btns{display:flex;gap:1rem;flex-wrap:wrap;animation:heroFadeIn 0.8s 0.5s ease both;}
+
+.hero-img-col{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:0;overflow:visible;}
+.hero-img-wrap{position:relative;width:100%;max-width:480px;display:flex;align-items:flex-end;justify-content:center;}
+.hero-coach-img{width:100%;max-height:90vh;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 0 60px rgba(212,160,23,0.15));animation:imgFloat 6s ease-in-out infinite,heroFadeIn 1s 0.3s ease both;}
+@keyframes imgFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+/* gold glow ring behind coach */
+.hero-ring{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:340px;height:340px;border-radius:50%;border:1px solid rgba(212,160,23,0.15);animation:ringPulse 3s ease-in-out infinite;}
+.hero-ring2{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:240px;height:240px;border-radius:50%;border:1px solid rgba(212,160,23,0.1);animation:ringPulse 3s 1s ease-in-out infinite;}
+@keyframes ringPulse{0%,100%{opacity:0.5;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.04);}}
+
+.hero-stats{position:absolute;bottom:2rem;right:0;display:flex;flex-direction:column;gap:4px;}
+.h-stat{background:rgba(8,8,8,0.88);border:1px solid rgba(212,160,23,0.2);padding:0.8rem 1.2rem;text-align:center;min-width:110px;}
+.h-num{font-size:1.8rem;font-weight:900;color:var(--gold);line-height:1;}
+.h-label{font-size:0.6rem;font-weight:600;color:var(--gray);margin-top:0.15rem;}
+
+/* ── BUTTONS ── */
+.btn-gold{display:inline-block;padding:0.9rem 2.5rem;background:var(--gold);color:var(--black);font-size:0.85rem;font-weight:700;text-decoration:none;transition:all 0.25s;font-family:'Cairo',sans-serif;}
+.btn-gold:hover{background:var(--gold-bright);transform:translateY(-2px);}
+.btn-outline{display:inline-block;padding:0.9rem 2.5rem;border:1px solid rgba(212,160,23,0.5);color:var(--white);font-size:0.85rem;font-weight:600;text-decoration:none;transition:all 0.25s;font-family:'Cairo',sans-serif;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-wa{display:inline-flex;align-items:center;gap:0.6rem;padding:0.9rem 2rem;background:var(--wa);color:#fff;font-size:0.85rem;font-weight:700;text-decoration:none;border-radius:4px;transition:all 0.25s;font-family:'Cairo',sans-serif;}
+.btn-wa:hover{filter:brightness(1.1);transform:translateY(-2px);}
+.btn-wa svg{width:18px;height:18px;fill:#fff;}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:var(--gold);padding:0.65rem 0;overflow:hidden;white-space:nowrap;direction:ltr;}
+.marquee-track{display:inline-flex;animation:marquee 25s linear infinite;}
+.marquee-item{font-size:0.85rem;font-weight:700;color:var(--black);padding:0 2rem;}
+.marquee-dot{color:rgba(8,8,8,0.35);}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ── SECTION COMMONS ── */
+section{padding:7rem 8%;}
+.section-label{font-size:0.75rem;font-weight:700;color:var(--gold);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.7rem;}
+.section-label::after{content:'';display:inline-block;width:24px;height:2px;background:var(--gold);}
+.section-label.center{justify-content:center;}
+.section-label.center::after{display:none;}
+.section-title{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.1;font-weight:900;margin-bottom:1.5rem;}
+
+/* ── ABOUT ── */
+.about{background:var(--black2);}
+.about-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;}
+.about-img-wrap{position:relative;order:2;}
+.about-img{width:100%;border-radius:0;display:block;aspect-ratio:3/4;object-fit:cover;object-position:top;}
+.about-img-frame{position:absolute;bottom:-14px;left:-14px;right:14px;top:14px;border:2px solid rgba(212,160,23,0.35);z-index:-1;}
+.about-badge{position:absolute;top:1.5rem;right:-1.2rem;background:var(--gold);color:var(--black);font-size:0.8rem;font-weight:900;padding:0.5rem 0.9rem;text-align:center;line-height:1.5;}
+.about-content{order:1;}
+.about-body{font-size:0.9rem;color:rgba(244,240,232,0.6);line-height:2.3;margin-bottom:1.2rem;}
+.about-creds{display:flex;gap:1.2rem;margin-top:2rem;flex-wrap:wrap;}
+.cred{display:flex;align-items:center;gap:0.4rem;font-size:0.78rem;font-weight:700;color:var(--gold);}
+.cred::before{content:'✓';}
+
+/* ── SERVICES ── */
+.services{background:var(--black);}
+.svc-header{max-width:1200px;margin:0 auto 3.5rem;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;}
+.services-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(212,160,23,0.08);}
+.svc-card{background:var(--black3);padding:2.2rem;position:relative;overflow:hidden;transition:background 0.35s,transform 0.35s;}
+.svc-card:hover{background:#1c1c1c;transform:translateY(-4px);}
+.svc-card::after{content:'';position:absolute;right:0;top:0;bottom:0;width:3px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform 0.4s;}
+.svc-card:hover::after{transform:scaleY(1);}
+.svc-icon{font-size:1.8rem;margin-bottom:1rem;display:block;}
+.svc-name{font-size:1.25rem;font-weight:800;color:var(--white);margin-bottom:0.7rem;}
+.svc-desc{font-size:0.8rem;color:var(--gray);line-height:2.1;margin-bottom:1.2rem;}
+.svc-link{font-size:0.72rem;font-weight:700;color:var(--gold);}
+
+/* ── STATS BAND ── */
+.stats-band{background:var(--gold);padding:3.5rem 8%;}
+.stats-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.stat-item{background:var(--gold);padding:1.8rem;text-align:center;border-left:1px solid rgba(8,8,8,0.12);}
+.stat-item:last-child{border-left:none;}
+.stat-n{font-size:3.2rem;font-weight:900;color:var(--black);line-height:1;}
+.stat-l{font-size:0.72rem;font-weight:700;color:rgba(8,8,8,0.55);margin-top:0.25rem;}
+
+/* ── BEFORE/AFTER ── */
+.before-after{background:var(--black2);}
+.ba-header{max-width:1200px;margin:0 auto 3.5rem;}
+.ba-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.ba-card{background:var(--black3);overflow:hidden;position:relative;transition:transform 0.3s;}
+.ba-card:hover{transform:translateY(-6px);}
+.ba-imgs{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.ba-img-wrap{position:relative;}
+.ba-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;filter:grayscale(20%);}
+.ba-label{position:absolute;bottom:0;right:0;left:0;padding:0.4rem;text-align:center;font-size:0.65rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;}
+.ba-label.before{background:rgba(100,95,90,0.9);color:var(--white);}
+.ba-label.after{background:rgba(212,160,23,0.92);color:var(--black);}
+.ba-info{padding:1.2rem 1.5rem;}
+.ba-name{font-size:0.9rem;font-weight:800;color:var(--white);margin-bottom:0.3rem;}
+.ba-result{font-size:0.78rem;color:var(--gold);font-weight:700;margin-bottom:0.2rem;}
+.ba-duration{font-size:0.7rem;color:var(--gray);}
+
+/* placeholder before/after using CSS pattern */
+.ba-before-ph{width:100%;aspect-ratio:3/4;background:#1a1a1a;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.ba-before-ph::before{content:'قبل';font-size:1rem;font-weight:900;color:rgba(255,255,255,0.15);}
+.ba-after-ph{width:100%;aspect-ratio:3/4;background:#1e1a0a;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.ba-after-ph::before{content:'بعد';font-size:1rem;font-weight:900;color:rgba(212,160,23,0.3);}
+.ba-divider{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold);z-index:2;}
+
+.ba-slider-wrap{position:relative;overflow:hidden;}
+.ba-slide-label{position:absolute;top:0;width:50%;height:100%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;opacity:0.1;color:var(--white);}
+.ba-slide-label.after-lbl{right:0;color:var(--gold);}
+
+/* ── PROGRAMS ── */
+.programs{background:var(--black);}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1200px;margin:0 auto;}
+.prog-card{border:1px solid rgba(212,160,23,0.15);padding:2.2rem;transition:border-color 0.3s,transform 0.3s;}
+.prog-card:hover{border-color:rgba(212,160,23,0.45);transform:translateY(-4px);}
+.prog-card.featured{border:2px solid var(--gold);background:rgba(212,160,23,0.03);}
+.prog-badge{display:inline-block;background:var(--gold);color:var(--black);font-size:0.65rem;font-weight:800;padding:0.25rem 0.7rem;margin-bottom:1rem;}
+.prog-name{font-size:1.5rem;font-weight:900;margin-bottom:0.4rem;}
+.prog-price{font-size:2.6rem;font-weight:900;color:var(--gold);line-height:1;margin-bottom:0.2rem;}
+.prog-per{font-size:0.72rem;color:var(--gray);margin-bottom:1.3rem;}
+.prog-features{list-style:none;margin-bottom:1.8rem;}
+.prog-features li{font-size:0.8rem;color:rgba(244,240,232,0.65);padding:0.45rem 0;border-bottom:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;gap:0.6rem;}
+.prog-features li::before{content:'';width:6px;height:6px;background:var(--gold);flex-shrink:0;}
+
+/* ── TESTIMONIALS ── */
+.testimonials{background:var(--black2);}
+.testi-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.testi-card{background:var(--black3);padding:2rem;border-right:3px solid var(--gold);transition:transform 0.3s;}
+.testi-card:hover{transform:translateY(-4px);}
+.testi-stars{color:var(--gold);margin-bottom:0.8rem;}
+.testi-text{font-size:0.86rem;color:rgba(244,240,232,0.72);line-height:2;margin-bottom:1.2rem;}
+.testi-author{font-size:0.75rem;font-weight:700;color:var(--white);}
+.testi-sport{font-size:0.68rem;color:var(--gold);font-weight:600;margin-top:0.15rem;}
+
+/* ── CTA ── */
+.cta-section{background:var(--black);text-align:center;position:relative;overflow:hidden;}
+.cta-stripes{position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(212,160,23,0.012) 40px,rgba(212,160,23,0.012) 80px);}
+.cta-inner{position:relative;z-index:2;max-width:750px;margin:0 auto;}
+.cta-title{font-size:clamp(2.5rem,6vw,5.5rem);line-height:1.1;font-weight:900;margin-bottom:1.5rem;}
+.cta-title span{color:var(--gold);}
+.cta-sub{font-size:0.9rem;color:rgba(244,240,232,0.6);line-height:2;margin-bottom:2.5rem;}
+.cta-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+
+/* ── FOOTER ── */
+footer{background:var(--black2);border-top:1px solid rgba(212,160,23,0.18);padding:4rem 8% 2rem;}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:3rem;}
+.footer-logo{font-size:1.4rem;font-weight:900;color:var(--white);margin-bottom:0.8rem;}
+.footer-logo span{color:var(--gold);}
+.footer-tagline{font-size:0.8rem;color:var(--gray);line-height:2;max-width:230px;}
+.footer-col h4{font-size:0.68rem;font-weight:800;color:var(--gold);margin-bottom:1.1rem;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:0.6rem;}
+.footer-col ul a{text-decoration:none;color:var(--gray);font-size:0.8rem;transition:color 0.25s;}
+.footer-col ul a:hover{color:var(--white);}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,0.05);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:0.68rem;color:var(--gray);}
+.social{display:flex;gap:1.5rem;}
+.social a{font-size:0.68rem;font-weight:700;color:var(--gray);text-decoration:none;transition:color 0.25s;}
+.social a:hover{color:var(--gold);}
+
+@media(max-width:950px){
+  .hero{grid-template-columns:1fr;}
+  .hero-img-col{display:none;}
+  .hero-content{padding:9rem 6% 5rem;}
+  .about-inner,.services-grid,.ba-grid,.programs-grid,.testi-grid,.footer-grid,.stats-inner{grid-template-columns:1fr;}
+  .about-img-wrap{display:none;}
+  .svc-header{flex-direction:column;align-items:flex-start;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .wa-float span{display:none;}
+  .wa-float{padding:0.9rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOATING -->
+<a href="https://wa.me/962790000000" target="_blank" class="wa-float">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>تواصل عبر واتساب</span>
+</a>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="logo">يحيى <span>غانم</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">عني</a></li>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#before-after">التحولات</a></li>
+    <li><a href="#programs">البرامج</a></li>
+    <li><a href="#testimonials">آراء العملاء</a></li>
+  </ul>
+  <a href="https://wa.me/962790000000" target="_blank" class="nav-btn">احجز الآن</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-grad"></div>
+  <div class="hero-lines">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-tag">مدرب لياقة شخصي — عمّان، الأردن</p>
+    <h1 class="hero-title">
+      غيّر جسمك.
+      <span>غيّر حياتك.</span>
+    </h1>
+    <p class="hero-subtitle">مع المدرب يحيى غانم</p>
+    <p class="hero-desc">تدريب شخصي احترافي مخصص لك أنت. سواء كنت مبتدئاً أو رياضياً متقدماً، هنا نبني النسخة الأقوى منك — بعلم وانضباط ونتائج حقيقية.</p>
+    <div class="btns">
+      <a href="https://wa.me/962790000000" target="_blank" class="btn-wa">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        ابدأ رحلتك الآن
+      </a>
+      <a href="#programs" class="btn-outline">عرض البرامج</a>
+    </div>
+  </div>
+
+  <div class="hero-img-col">
+    <div class="hero-img-wrap">
+      <div class="hero-ring"></div>
+      <div class="hero-ring2"></div>
+      <img
+        src="/mnt/user-data/uploads/1775677323938_image.png"
+        alt="المدرب يحيى غانم"
+        class="hero-coach-img"
+        onerror="this.style.display='none'"
+      >
+      <div class="hero-stats">
+        <div class="h-stat">
+          <div class="h-num">+5</div>
+          <div class="h-label">سنوات خبرة</div>
+        </div>
+        <div class="h-stat">
+          <div class="h-num">+200</div>
+          <div class="h-label">متدرب</div>
+        </div>
+        <div class="h-stat">
+          <div class="h-num">95%</div>
+          <div class="h-label">نسبة النجاح</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">تدريب شخصي</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">حرق الدهون</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">بناء العضلات</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">التغذية الرياضية</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">إعادة التأهيل</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">تحسين القوام</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">لياقة المرأة</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">تدريب الرياضيين</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">تدريب شخصي</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">حرق الدهون</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">بناء العضلات</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">التغذية الرياضية</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">إعادة التأهيل</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">تحسين القوام</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">لياقة المرأة</span><span class="marquee-item marquee-dot">◆</span>
+    <span class="marquee-item">تدريب الرياضيين</span><span class="marquee-item marquee-dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-content">
+      <p class="section-label reveal">عن المدرب</p>
+      <h2 class="section-title reveal reveal-d1">يحيى غانم —<br>شغف حقيقي بالنتائج.</h2>
+      <p class="about-body reveal reveal-d2">مدرب لياقة بدنية شخصي معتمد من عمّان، الأردن. أساعد الناس على تحويل أجسادهم وعاداتهم وثقتهم بأنفسهم من خلال برامج تدريبية مبنية على العلم والخبرة العملية.</p>
+      <p class="about-body reveal reveal-d3">خبرتي تشمل حرق الدهون، بناء الكتلة العضلية، تحسين القوام، وتدريب الرياضيين. أعمل معك كشريك في رحلتك — لا مجرد مدرب يعطيك تمارين.</p>
+      <div class="about-creds reveal reveal-d4">
+        <div class="cred">شهادة NASM</div>
+        <div class="cred">تغذية رياضية</div>
+        <div class="cred">إعادة تأهيل</div>
+        <div class="cred">+200 متدرب</div>
+      </div>
+    </div>
+    <div class="about-img-wrap reveal right">
+      <img src="/mnt/user-data/uploads/1775677323938_image.png" alt="يحيى غانم" class="about-img" onerror="this.style.display='none'">
+      <div class="about-img-frame"></div>
+      <div class="about-badge">مدرب<br>معتمد</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="svc-header">
+    <div>
+      <p class="section-label reveal">خدماتي</p>
+      <h2 class="section-title reveal reveal-d1">تدريب مصمم<br>خصيصاً لك</h2>
+    </div>
+    <a href="https://wa.me/962790000000" target="_blank" class="btn-outline reveal">احجز جلسة تجريبية</a>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal reveal-d1">
+      <span class="svc-icon">🔥</span>
+      <div class="svc-name">حرق الدهون</div>
+      <p class="svc-desc">برامج متخصصة لخسارة الوزن وحرق الدهون بشكل علمي وصحي، مع الحفاظ على الكتلة العضلية وتعزيز الأيض.</p>
+      <div class="svc-link">← اعرف المزيد</div>
+    </div>
+    <div class="svc-card reveal reveal-d2">
+      <span class="svc-icon">💪</span>
+      <div class="svc-name">بناء العضلات</div>
+      <p class="svc-desc">برتوكولات تضخيم مدروسة تناسب طبيعة جسمك وأهدافك، مع متابعة دقيقة للتقدم ومراجعة مستمرة للبرنامج.</p>
+      <div class="svc-link">← اعرف المزيد</div>
+    </div>
+    <div class="svc-card reveal reveal-d3">
+      <span class="svc-icon">🥗</span>
+      <div class="svc-name">خطة التغذية</div>
+      <p class="svc-desc">خطط غذائية مخصصة تناسب أسلوب حياتك وأهدافك — بدون حرمان وبدون مبالغة، فقط ما يصنع الفرق الحقيقي.</p>
+      <div class="svc-link">← اعرف المزيد</div>
+    </div>
+    <div class="svc-card reveal reveal-d1">
+      <span class="svc-icon">🧘</span>
+      <div class="svc-name">تحسين القوام</div>
+      <p class="svc-desc">تصحيح الأوضاع الجسدية وتقوية العضلات الداعمة للعمود الفقري للتخلص من الآلام وتحقيق قوام متناسق.</p>
+      <div class="svc-link">← اعرف المزيد</div>
+    </div>
+    <div class="svc-card reveal reveal-d2">
+      <span class="svc-icon">🏆</span>
+      <div class="svc-name">تدريب الرياضيين</div>
+      <p class="svc-desc">تدريب متخصص للرياضيين لرفع مستوى الأداء، زيادة السرعة والقوة الانفجارية، والوقاية من الإصابات.</p>
+      <div class="svc-link">← اعرف المزيد</div>
+    </div>
+    <div class="svc-card reveal reveal-d3">
+      <span class="svc-icon">📱</span>
+      <div class="svc-name">تدريب أونلاين</div>
+      <p class="svc-desc">برامج تدريبية عن بعد مع متابعة يومية عبر واتساب، مناسب لمن لا يستطيع الحضور الشخصي للجيم.</p>
+      <div class="svc-link">← اعرف المزيد</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-n">+200</div>
+      <div class="stat-l">متدرب راضٍ</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">+5</div>
+      <div class="stat-l">سنوات خبرة</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">95%</div>
+      <div class="stat-l">حققوا أهدافهم</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-n">عمّان</div>
+      <div class="stat-l">الأردن 🇯🇴</div>
+    </div>
+  </div>
+</div>
+
+<!-- BEFORE / AFTER -->
+<section class="before-after" id="before-after">
+  <div class="ba-header">
+    <p class="section-label reveal">نتائج حقيقية</p>
+    <h2 class="section-title reveal reveal-d1">قبل وبعد —<br>التحول يبدأ هنا</h2>
+    <p class="about-body reveal reveal-d2" style="max-width:550px;">كل صورة هنا هي قصة نجاح حقيقية. متدربون قرروا التغيير وأوفوا بوعدهم لأنفسهم — وهذه هي النتيجة.</p>
+  </div>
+  <div class="ba-grid">
+
+    <div class="ba-card reveal reveal-d1">
+      <div class="ba-imgs">
+        <div class="ba-img-wrap">
+          <div class="ba-before-ph"></div>
+          <div class="ba-label before">قبل</div>
+        </div>
+        <div class="ba-img-wrap">
+          <div class="ba-after-ph"></div>
+          <div class="ba-label after">بعد</div>
+        </div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-name">أحمد خ.</div>
+        <div class="ba-result">خسر 18 كيلو من الدهون ✓</div>
+        <div class="ba-duration">خلال 4 أشهر من التدريب المكثف</div>
+      </div>
+    </div>
+
+    <div class="ba-card reveal reveal-d2">
+      <div class="ba-imgs">
+        <div class="ba-img-wrap">
+          <div class="ba-before-ph"></div>
+          <div class="ba-label before">قبل</div>
+        </div>
+        <div class="ba-img-wrap">
+          <div class="ba-after-ph"></div>
+          <div class="ba-label after">بعد</div>
+        </div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-name">سارة م.</div>
+        <div class="ba-result">بنت 6 كيلو عضلات نقية ✓</div>
+        <div class="ba-duration">خلال 5 أشهر — برنامج تضخيم</div>
+      </div>
+    </div>
+
+    <div class="ba-card reveal reveal-d3">
+      <div class="ba-imgs">
+        <div class="ba-img-wrap">
+          <div class="ba-before-ph"></div>
+          <div class="ba-label before">قبل</div>
+        </div>
+        <div class="ba-img-wrap">
+          <div class="ba-after-ph"></div>
+          <div class="ba-label after">بعد</div>
+        </div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-name">محمد ع.</div>
+        <div class="ba-result">حرق الدهون + تحسين القوام ✓</div>
+        <div class="ba-duration">خلال 3 أشهر — تدريب يومي</div>
+      </div>
+    </div>
+
+  </div>
+  <div style="text-align:center;margin-top:3rem;" class="reveal">
+    <p style="font-size:0.82rem;color:var(--gray);margin-bottom:1.5rem;">أنت التالي — رحلتك تبدأ بخطوة واحدة</p>
+    <a href="https://wa.me/962790000000" target="_blank" class="btn-gold">ابدأ تحوّلك الآن</a>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div style="max-width:1200px;margin:0 auto 3.5rem;">
+    <p class="section-label center reveal">اختر مستواك</p>
+    <h2 class="section-title reveal reveal-d1" style="text-align:center;">برامج التدريب</h2>
+  </div>
+  <div class="programs-grid">
+    <div class="prog-card reveal reveal-d1">
+      <div class="prog-name">المبتدئ</div>
+      <div class="prog-price">35 د.أ</div>
+      <div class="prog-per">للجلسة الواحدة</div>
+      <ul class="prog-features">
+        <li>3 جلسات أسبوعياً</li>
+        <li>خطة تمرين مخصصة</li>
+        <li>نصائح تغذية أساسية</li>
+        <li>متابعة عبر واتساب</li>
+        <li>تقييم شهري للتقدم</li>
+      </ul>
+      <a href="https://wa.me/962790000000" target="_blank" class="btn-outline" style="display:block;text-align:center;">ابدأ الآن</a>
+    </div>
+    <div class="prog-card featured reveal reveal-d2">
+      <div class="prog-badge">الأكثر طلباً</div>
+      <div class="prog-name">التحول الكامل</div>
+      <div class="prog-price">120 د.أ</div>
+      <div class="prog-per">شهرياً — 12 جلسة</div>
+      <ul class="prog-features">
+        <li>3 جلسات أسبوعياً</li>
+        <li>خطة تغذية مفصلة</li>
+        <li>تحليل القوام والأداء</li>
+        <li>متابعة يومية عبر واتساب</li>
+        <li>تعديل البرنامج أسبوعياً</li>
+        <li>جلسة مراجعة شهرية</li>
+      </ul>
+      <a href="https://wa.me/962790000000" target="_blank" class="btn-gold" style="display:block;text-align:center;">ابدأ الآن</a>
+    </div>
+    <div class="prog-card reveal reveal-d3">
+      <div class="prog-name">النخبة VIP</div>
+      <div class="prog-price">220 د.أ</div>
+      <div class="prog-per">شهرياً — جلسات غير محدودة</div>
+      <ul class="prog-features">
+        <li>جلسات يومية فردية</li>
+        <li>خطة تغذية + مكملات</li>
+        <li>تحليل فيديو الأداء</li>
+        <li>وصول مباشر للمدرب 24/7</li>
+        <li>أولوية الحجز</li>
+        <li>جلسة استشارية أسبوعية</li>
+        <li>دعم نفسي وتحفيزي</li>
+      </ul>
+      <a href="https://wa.me/962790000000" target="_blank" class="btn-outline" style="display:block;text-align:center;">ابدأ الآن</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div style="max-width:1200px;margin:0 auto 3.5rem;">
+    <p class="section-label reveal">آراء المتدربين</p>
+    <h2 class="section-title reveal reveal-d1">بذلوا الجهد.<br>هذا ما حدث.</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal reveal-d1">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">«يحيى مش بس مدرب، هو شريك في رحلتك. معه فقدت 15 كيلو في 3 أشهر وحسيت بفرق كبير في طاقتي وثقتي بنفسي. تجربة غيرت حياتي.»</p>
+      <div class="testi-author">عمر الخالدي</div>
+      <div class="testi-sport">عمّان — خسارة وزن</div>
+    </div>
+    <div class="testi-card reveal reveal-d2">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">«كنت خايفة أبدأ بالجيم، بس يحيى حكاني بأسلوب محترم وحرفي. الآن ما أقدر أتخيل حياتي بدون تدريب. شكراً على الصبر والاحترافية.»</p>
+      <div class="testi-author">رنا العبدالله</div>
+      <div class="testi-sport">عمّان — لياقة عامة</div>
+    </div>
+    <div class="testi-card reveal reveal-d3">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">«جربت كتير مدربين قبله بس ما حدا وصل لنتائج زي ما وصلت مع يحيى. البرنامج كان مضبوط عليّ بالضبط والنتائج تكلمت عن حالها.»</p>
+      <div class="testi-author">خالد المصري</div>
+      <div class="testi-sport">عمّان — بناء العضلات</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-stripes"></div>
+  <div class="cta-inner">
+    <p class="section-label center reveal">جاهز تبدأ؟</p>
+    <h2 class="cta-title reveal reveal-d1">توقف عن التأجيل.<br><span>وقتك هلأ.</span></h2>
+    <p class="cta-sub reveal reveal-d2">جلسة التقييم الأولى مجانية. بدون أي التزام. فقط تعال ونشوف مع بعض وين أنت وكيف نوصل لأهدافك بأسرع طريق ممكن.</p>
+    <div class="cta-btns reveal reveal-d3">
+      <a href="https://wa.me/962790000000" target="_blank" class="btn-wa" style="font-size:0.9rem;padding:1rem 2.5rem;">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        تواصل عبر واتساب
+      </a>
+      <a href="#programs" class="btn-outline" style="font-size:0.9rem;padding:1rem 2.5rem;">عرض البرامج</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">يحيى <span>غانم</span></div>
+      <p class="footer-tagline">مدرب لياقة بدنية شخصي معتمد في عمّان، الأردن. نتائج حقيقية لأناس حقيقيين.</p>
+    </div>
+    <div class="footer-col">
+      <h4>الخدمات</h4>
+      <ul>
+        <li><a href="#services">حرق الدهون</a></li>
+        <li><a href="#services">بناء العضلات</a></li>
+        <li><a href="#services">خطة التغذية</a></li>
+        <li><a href="#services">تدريب أونلاين</a></li>
+        <li><a href="#services">تدريب الرياضيين</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>روابط</h4>
+      <ul>
+        <li><a href="#about">عن يحيى غانم</a></li>
+        <li><a href="#before-after">قبل وبعد</a></li>
+        <li><a href="#programs">البرامج والأسعار</a></li>
+        <li><a href="#testimonials">آراء المتدربين</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معي</h4>
+      <ul>
+        <li><a href="https://wa.me/962790000000" target="_blank">واتساب</a></li>
+        <li><a href="tel:+962790000000">+962 79 000 0000</a></li>
+        <li><a href="#">عمّان، الأردن 🇯🇴</a></li>
+        <li><a href="#">تدريب أونلاين متاح</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 يحيى غانم — جميع الحقوق محفوظة</p>
+    <div class="social">
+      <a href="#">إنستغرام</a>
+      <a href="#">تيك توك</a>
+      <a href="#">يوتيوب</a>
+      <a href="#">سناب شات</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* nav shrink on scroll */
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+/* scroll reveal */
+const reveals=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
+  });
+},{threshold:0.12});
+reveals.forEach(el=>io.observe(el));
+
+/* counter animation on stats band */
+function animateCounter(el,target,duration=1500){
+  const isNum=/^\d+$/.test(target);
+  if(!isNum)return;
+  const num=parseInt(target);
+  let start=0;
+  const step=Math.ceil(num/(duration/16));
+  const timer=setInterval(()=>{
+    start=Math.min(start+step,num);
+    el.textContent=(el.dataset.prefix||'')+start+(el.dataset.suffix||'');
+    if(start>=num)clearInterval(timer);
+  },16);
+}
+const statNums=document.querySelectorAll('.stat-n');
+const statIo=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const txt=e.target.textContent.replace(/\D/g,'');
+      if(txt) animateCounter(e.target,txt);
+      statIo.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+statNums.forEach(el=>statIo.observe(el));
+</script>
+</body>
+</html>

@@ -49,11 +49,12 @@ nav.scrolled{padding:0.7rem 5%;}
 
 /* ── HERO ── */
 .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;align-items:center;}
-.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1400&auto=format&fit=crop&q=80') center/cover no-repeat;opacity:0.1;}
-.hero-bg-grad{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 50%,rgba(212,160,23,0.06) 0%,transparent 70%);}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.22;z-index:0;}
+.hero-bg-grad{position:absolute;inset:0;z-index:1;background:linear-gradient(to left,rgba(8,8,8,0.3) 0%,rgba(8,8,8,0.75) 55%,rgba(8,8,8,0.92) 100%);}
+.hero-bg-grad2{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(8,8,8,0.8) 0%,transparent 40%);}
 
 /* animated lines */
-.hero-lines{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.hero-lines{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;}
 .hero-lines span{position:absolute;display:block;width:1px;background:rgba(212,160,23,0.08);animation:lineDown 4s linear infinite;}
 .hero-lines span:nth-child(1){left:20%;height:100%;animation-delay:0s;}
 .hero-lines span:nth-child(2){left:40%;height:100%;animation-delay:1.3s;}
@@ -61,7 +62,7 @@ nav.scrolled{padding:0.7rem 5%;}
 .hero-lines span:nth-child(4){left:80%;height:100%;animation-delay:2s;}
 @keyframes lineDown{0%{transform:translateY(-100%);}100%{transform:translateY(100vh);}}
 
-.hero-content{position:relative;z-index:2;padding:9rem 4% 5rem 8%;animation:heroFadeIn 1s ease both;}
+.hero-content{position:relative;z-index:3;padding:9rem 4% 5rem 8%;animation:heroFadeIn 1s ease both;}
 @keyframes heroFadeIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
 .hero-tag{font-size:0.78rem;font-weight:700;color:var(--gold);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.8rem;animation:heroFadeIn 0.8s 0.1s ease both;}
 .hero-tag::after{content:'';display:inline-block;width:32px;height:2px;background:var(--gold);}
@@ -71,7 +72,7 @@ nav.scrolled{padding:0.7rem 5%;}
 .hero-desc{font-size:0.92rem;font-weight:300;color:rgba(244,240,232,0.6);line-height:2.1;max-width:430px;margin-bottom:2.5rem;animation:heroFadeIn 0.8s 0.4s ease both;}
 .btns{display:flex;gap:1rem;flex-wrap:wrap;animation:heroFadeIn 0.8s 0.5s ease both;}
 
-.hero-img-col{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:0;overflow:visible;}
+.hero-img-col{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:center;padding-bottom:0;overflow:visible;}
 .hero-img-wrap{position:relative;width:100%;max-width:480px;display:flex;align-items:flex-end;justify-content:center;}
 .hero-coach-img{width:100%;max-height:90vh;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 0 60px rgba(212,160,23,0.15));animation:imgFloat 6s ease-in-out infinite,heroFadeIn 1s 0.3s ease both;}
 @keyframes imgFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
@@ -258,8 +259,12 @@ footer{background:var(--black2);border-top:1px solid rgba(212,160,23,0.18);paddi
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <div class="hero-bg"></div>
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="https://assets.mixkit.co/videos/4499/4499-720.mp4" type="video/mp4">
+    <source src="https://assets.mixkit.co/videos/39697/39697-720.mp4" type="video/mp4">
+  </video>
   <div class="hero-bg-grad"></div>
+  <div class="hero-bg-grad2"></div>
   <div class="hero-lines">
     <span></span><span></span><span></span><span></span>
   </div>
